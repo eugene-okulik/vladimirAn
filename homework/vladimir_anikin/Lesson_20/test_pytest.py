@@ -39,7 +39,7 @@ def before_test():
 )
 def test_method_post(body):
     response = requests.post("http://objapi.course.qa-practice.com/object", json=body)
-    assert response.status_code in, "Status code is incorrect"
+    assert response.status_code == 200, "Status code is incorrect"
     assert response.json()["name"] == body["name"]
     created_id = response.json()["id"]
     requests.delete(f"http://objapi.course.qa-practice.com/object/{created_id}")
